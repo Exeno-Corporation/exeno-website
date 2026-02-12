@@ -1,112 +1,87 @@
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+// script.js
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+// Navbar Hamburger Toggle
+const hamburger = document.querySelector(".hamburger");
+const navMenu = document.querySelector(".nav-menu");
+
+hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navMenu.classList.toggle("active");
 });
 
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
-});
+// Scroll Active Link Highlight
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
 
-document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    }
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offset = 80;
-            const targetPosition = target.offsetTop - offset;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-const sections = document.querySelectorAll('section');
-
-window.addEventListener('scroll', () => {
-    let current = '';
+window.addEventListener("scroll", () => {
+    let current = "";
     sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
+        const sectionTop = section.offsetTop - 50;
+        if (pageYOffset >= sectionTop) {
+            current = section.getAttribute("id");
         }
     });
-
     navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
         }
     });
 });
 
-const handleFormSubmit = async (form) => {
-    form.addEventListener('submit', async (e) => {
+// Smooth Scroll
+navLinks.forEach(link => {
+    link.addEventListener("click", e => {
         e.preventDefault();
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Submitting...';
-        submitBtn.disabled = true;
-        const formData = new FormData(form);
-
-        let endpoint = form.id === 'contact-form' 
-            ? 'https://formspree.io/f/xgoaodlg' 
-            : 'https://formspree.io/f/mayvlkwp';
-
-        try {
-            const response = await fetch(endpoint, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (response.ok) {
-                form.reset();
-                submitBtn.textContent = 'Submitted!';
-            } else {
-                submitBtn.textContent = 'Error';
-            }
-        } catch {
-            submitBtn.textContent = 'Error';
-        }
-
-        setTimeout(() => {
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-        }, 2500);
+        const target = document.querySelector(link.getAttribute("href"));
+        target.scrollIntoView({ behavior: "smooth" });
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
     });
-};
+});
 
-const contactForm = document.getElementById('contact-form');
-const applicationForm = document.getElementById('application-form');
+// Unified Form Submission
+const form = document.getElementById("unified-form");
 
-if (contactForm) handleFormSubmit(contactForm);
-if (applicationForm) handleFormSubmit(applicationForm);
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    // Remove file field for free Formspree
+    if (formData.has("resume")) formData.delete("resume");
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            alert("Thank you! Your message has been sent.");
+            form.reset();
+        } else {
+            const data = await response.json();
+            let errorMessage = "Oops! Something went wrong.";
+            if (data.errors) {
+                errorMessage = data.errors.map(err => err.message).join("\n");
+            }
+            alert(errorMessage);
+        }
+    } catch (error) {
+        alert("Network error. Please try again later.");
+        console.error(error);
+    }
+});
+
+// Scroll Indicator Animation
+const scrollIndicator = document.querySelector(".scroll-indicator span");
+window.addEventListener("scroll", () => {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    scrollIndicator.style.width = `${scrollPercent}%`;
+});
