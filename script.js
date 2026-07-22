@@ -83,5 +83,6 @@ window.addEventListener("scroll", () => {
     const scrollTop = window.pageYOffset;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrollPercent = (scrollTop / docHeight) * 100;
-    scrollIndicator.style.width = `${scrollPercent}%`;
+    scrollIndicator.style.width = '0';
+    // Removed width animation - cleaner approach
 });
