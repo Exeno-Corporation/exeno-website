@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact Exeno Corporation about pilot opportunities, collaboration, careers or general inquiries.">
+    <title>Contact | Exeno Corporation</title>
+    <link rel="icon" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
+</head>
+<body class="contact">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="frame masthead">
+            <a class="brand logo-crop" href="/" aria-label="Exeno Corporation home"><img src="/logo.png" alt="" width="2000" height="1201"></a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a href="/">Home</a>
+            <a href="/products/">Products</a>
+            <a href="/technology/">Technology</a>
+            <a href="/industries/">Industries</a>
+            <a href="/research-and-development/">Research and development</a>
+            <a href="/company/">Company</a>
+            <a href="/contact/" aria-current="page">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+<section class="frame contact-layout">
+    <div class="intro-copy">
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to Exeno</h1>
+        <p class="lead">For pilot inquiries, tell us what you inspect and how you do it today. You can also use this form for research collaboration, career inquiries and general questions.</p>
+    </div>
+    <form id="contact-form" method="post" enctype="multipart/form-data" action="https://formspree.io/f/xgoaodlg">
+        <div class="fields">
+            <label for="name">Full name <span>(required)</span><input id="name" name="name" autocomplete="name" required></label>
+            <label for="organization">Organization<input id="organization" name="organization" autocomplete="organization"></label>
+            <label for="email">Email <span>(required)</span><input id="email" name="email" type="email" autocomplete="email" required></label>
+            <label for="phone">Phone<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label for="role">Interest
+            <select id="role" name="role">
+                <option value="General inquiry">General inquiry</option>
+                <option value="Pilot partnership">Pilot partnership</option>
+                <option value="Research collaboration">Research collaboration</option>
+                <option value="Career inquiry">Career inquiry</option>
+            </select>
+        </label>
+        <label for="message">Message <span>(required)</span><textarea id="message" name="message" rows="5" required></textarea></label>
+        <div class="form-actions">
+            <button class="button primary" type="submit">Send inquiry</button>
+            <p id="form-status" role="status"></p>
+        </div>
+    </form>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="frame footer-inner">
+            <a class="footer-brand logo-crop" href="/" aria-label="Exeno Corporation home"><img src="/logo.png" alt="" width="2000" height="1201" loading="lazy"></a>
+            <small>© 2026 Exeno Corporation</small>
+            <a href="/contact/">Contact Exeno</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,275 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Exeno Corporation develops industrial electronics for nondestructive inspection.">
     <title>Exeno Corporation</title>
-    <link rel="icon" href="logo.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <img src="logo.png" alt="Company Logo">
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#aircraft" class="nav-link">Aircraft</a></li>
-                <li><a href="#systems" class="nav-link">Systems</a></li>
-                <li><a href="#technology" class="nav-link">Technology</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li><a href="#application" class="nav-link">Apply</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+<body class="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="frame masthead">
+            <a class="brand logo-crop" href="/" aria-label="Exeno Corporation home"><img src="/logo.png" alt="" width="2000" height="1201"></a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a href="/" aria-current="page">Home</a>
+            <a href="/products/">Products</a>
+            <a href="/technology/">Technology</a>
+            <a href="/industries/">Industries</a>
+            <a href="/research-and-development/">Research and development</a>
+            <a href="/company/">Company</a>
+            <a href="/contact/">Contact</a>
+            </nav>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="section hero active">
-        <div class="hero-content">
-            <h1 class="hero-title">Exeno Corporation</h1>
-            <p class="hero-subtitle">Practical Aerospace Solutions</p>
-            <div class="hero-buttons">
-                <a href="#aircraft" class="btn btn-primary">Explore Our Vision</a>
-                <a href="#contact" class="btn btn-secondary">Join the Journey</a>
-            </div>
-        </div>
-        <div class="scroll-indicator"><span></span></div>
-    </section>
-
-    <!-- Aircraft Section -->
-    <section id="aircraft" class="section aircraft-section">
-        <div class="container">
-            <h2 class="section-title">Surveillance Solutions for Modern Operations</h2>
-            <p class="section-subtitle">Developing practical unmanned aircraft systems for reconnaissance, monitoring, and data acquisition.</p>
-            <div class="aircraft-grid">
-                <div class="aircraft-card">
-                    <div class="aircraft-info">
-                        <h3>XQ-44 "Gambit"</h3>
-                        <p class="aircraft-type">Tactical Unmanned Aerial Vehicle - In Development</p>
-                        <p class="dev-status">A compact reconnaissance platform designed for short-range surveillance and field operations. Currently in development and testing.</p>
-                        <ul class="specs">
-                            <li><strong>Max Speed:</strong> Mach 0.28 (215 mph)</li>
-                            <li><strong>Range:</strong> 350 km</li>
-                            <li><strong>Ceiling:</strong> 7,500 ft</li>
-                            <li><strong>RCS Reduction:</strong> Limited</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-outline">Request Information</a>
-                    </div>
-                </div>
-            </div>
-            <div class="features-grid">
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
-                        </svg>
-                    </div>
-                    <h4>Modular Avionics</h4>
-                    <p>Sensors and communication systems designed for flexible mission configurations and reliable data relay.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                    </div>
-                    <h4>Low Acoustic Signature</h4>
-                    <p>Engineered for reduced noise profile, suitable for discreet observation and survey operations.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2l3 7h7l-6 5 2 8-6-5-6 5 2-8-6-5h7z"/>
-                        </svg>
-                    </div>
-                    <h4>Rugged Airframe</h4>
-                    <p>Built with durable composite materials for reliable operation in varied environmental conditions.</p>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21.5 2v6h-6M2.5 22v-6h6"/>
-                        </svg>
-                    </div>
-                    <h4>Standard Flight Envelope</h4>
-                    <p>Predictable handling characteristics designed for straightforward pilot training and safe operations.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Systems Section -->
-    <section id="systems" class="section systems-section">
-        <div class="container">
-            <h2 class="section-title">Systems & Capabilities</h2>
-            <p class="section-subtitle">Practical avionics and mission systems designed for reliable field operations.</p>
-            <div class="systems-grid">
-                <div class="system-card">
-                    <h3>Avionics Suite</h3>
-                    <ul>
-                        <li>Navigation-grade GPS/INS for precise positioning</li>
-                        <li>L-band and S-band data links for command and telemetry</li>
-                        <li>Encrypted communication channels for secure operations</li>
-                        <li>Day/night EO/IR camera payload options</li>
-                    </ul>
-                </div>
-                <div class="system-card">
-                    <h3>Mission Payloads</h3>
-                    <ul>
-                        <li>Electro-optical gimbal for daylight surveillance</li>
-                        <li>Thermal infrared sensor for night operations</li>
-                        <li>Software-defined radio for signal relay missions</li>
-                        <li>Modular hardpoints for custom payload integration</li>
-                    </ul>
-                </div>
-                <div class="system-card">
-                    <h3>Data Systems</h3>
-                    <ul>
-                        <li>Real-time video and telemetry downlink</li>
-                        <li>Automated waypoint navigation with GPS routing</li>
-                        <li>Geofencing and lost-link return-to-base protocols</li>
-                        <li>Ground control station with mission planning software</li>
-                    </ul>
-                </div>
-                <div class="system-card">
-                    <h3>Propulsion</h3>
-                    <ul>
-                        <li>Dual turbofan engines for reliable cruise performance</li>
-                        <li>Fuel capacity optimized for 3+ hour endurance</li>
-                        <li>Fuel management system for range monitoring</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technology Section -->
-    <section id="technology" class="section tech-section">
-        <div class="container">
-            <h2 class="section-title">Our Technology Focus</h2>
-            <div class="tech-content">
-                <div class="tech-item">
-                    <h3>Composite Airframe Design</h3>
-                    <p>Lightweight composite structures provide durability and performance while keeping production and maintenance costs manageable.</p>
-                </div>
-                <div class="tech-item">
-                    <h3>Sensor Integration</h3>
-                    <p>We integrate commercially available sensors into cohesive mission packages, balancing capability with reliability and cost.</p>
-                </div>
-                <div class="tech-item">
-                    <h3>Autonomous Operations</h3>
-                    <p>Developing waypoint navigation and automated flight modes to reduce operator workload and enable consistent mission execution.</p>
-                </div>
-                <div class="tech-item">
-                    <h3>Ground Control Systems</h3>
-                    <p>Intuitive ground station software designed for efficient mission planning, live telemetry monitoring, and post-flight analysis.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section about-section">
-        <div class="container">
-            <h2 class="section-title">About Exeno</h2>
-            <div class="about-content">
-<p>Exeno Corporation is focused on developing practical unmanned aircraft systems for surveillance, reconnaissance, and data acquisition. Our team combines experience in aerospace engineering, systems integration, and field operations to deliver capable platforms for modern mission requirements.</p>
-                <p>We believe in building reliable, maintainable systems that serve real operational needs — not chasing unrealistic specifications. Our approach emphasizes practicality, cost-effectiveness, and mission readiness.</p>
-                <div class="values-grid">
-                    <div class="value"><h4>Practical Engineering</h4><p>We design for real-world conditions, not theoretical maximums. Reliability and maintainability are core to our process.</p></div>
-                    <div class="value"><h4>Mission Focus</h4><p>Every system we develop is built around specific operational requirements and user feedback from the field.</p></div>
-                    <div class="value"><h4>Collaborative Approach</h4><p>We work closely with operators and integrators to ensure our systems meet mission objectives effectively.</p></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Unified Form Section (Contact + Application) -->
-    <section id="contact" class="section contact-section">
-        <div class="container">
-            <h2 class="section-title">Get in Touch</h2>
-            <p class="section-subtitle">Use this form for general inquiries or to get in touch.</p>
-            <div class="contact-content">
-                <form id="unified-form" enctype="multipart/form-data" method="POST" action="https://formspree.io/f/xgoaodlg">
-                    <div class="form-row">
-                        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" required></div>
-                        <div class="form-group"><label for="organization">Organization</label><input type="text" id="organization" name="organization"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
-                        <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="role">Interest</label>
-                        <select id="role" name="role">
-                            <option>General Inquiry</option>
-                            <option>Aircraft Procurement</option>
-                            <option>Systems Integration</option>
-                            <option>Technology Partnership</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message / Experience</label>
-                        <textarea id="message" name="message" rows="5" required placeholder="Type your message."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                </form>
-            </div>
-        </div>
-    </section>
-    <section id="application" class="section contact-section">
-        <div class="container">
-            <h2 class="section-title">Apply</h2>
-            <p class="section-subtitle">Career applications</p>
-            <div class="contact-content">
-                <form id="apply-form" method="POST" action="https://formspree.io/f/xgoaodlg">
-                    <input type="hidden" name="form_type" value="application">
-                    <div class="form-row">
-                        <div class="form-group"><input type="text" name="name" placeholder="Full Name" required></div>
-                        <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
-                    </div>
-                    <div class="form-group">
-                        <select name="role" required>
-                            <option>Aircraft Engineer</option>
-                            <option>Systems Engineer</option>
-                            <option>Software Developer</option>
-                            <option>Industrial Designer</option>
-                            <option>Project Manager</option>
-                            <option>Test and Safety Department</option>
-                            <option>Legal Representative</option>
-                            <option>Administrative Department</option>
-                            <option>Executive Assistant</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="experience" rows="5" placeholder="Experience" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Apply</button>
-                </form>
-            </div>
-        </div>
-    </section>
-        
-
-    <!-- Footer -->
+    </header>
+    <main id="main" tabindex="-1">
+<section class="intro frame split">
+    <div class="intro-copy">
+        <p class="eyebrow">Industrial electronics · Nondestructive inspection</p>
+        <h1>Inspection at<br>the surface</h1>
+        <p class="lead">Exeno Corporation develops industrial electronics for nondestructive inspection. Our first device is a compact sensor designed to mount directly to the equipment being inspected.</p>
+        <div class="actions"><a class="button primary" href="/contact/?interest=pilot">Become a pilot partner</a><a class="button secondary" href="/products/">Explore the device <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <aside class="brief" aria-label="What we’re designing for">
+    <p class="brief-label">First product · In development</p>
+    <h2>What we’re designing for</h2>
+    <ul><li>Signs of cracks</li><li>Loose fasteners</li><li>Loose metallic objects</li></ul>
+</aside>
+</section><section class="section frame editorial">
+    <h2>The work ahead</h2>
+    <dl class="rows">
+        <div><dt><a href="/technology/">Sensing at the point of inspection <span aria-hidden="true">↗</span></a></dt><dd>The device combines electromagnetic and mechanical sensing in a surface-mounted form factor.</dd></div><div><dt><a href="/industries/">Industrial applications <span aria-hidden="true">↗</span></a></dt><dd>We’re exploring use cases in manufacturing, aerospace, automotive and industrial maintenance.</dd></div>
+    </dl>
+</section>
+    </main>
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo"><img src="logo.png" alt="Exeno Corporation Logo"></div>
-                <p>&copy; 2026 Exeno Corporation. All rights reserved.</p>
-            </div>
+        <div class="frame footer-inner">
+            <a class="footer-brand logo-crop" href="/" aria-label="Exeno Corporation home"><img src="/logo.png" alt="" width="2000" height="1201" loading="lazy"></a>
+            <small>© 2026 Exeno Corporation</small>
+            <a href="/contact/">Contact Exeno</a>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

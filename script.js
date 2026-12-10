@@ -1,88 +1,67 @@
-// script.js
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.querySelector('.site-nav');
 
-// Navbar Hamburger Toggle
-const hamburger = document.querySelector(".hamburger");
-const navMenu = document.querySelector(".nav-menu");
+menuButton.hidden = false;
 
-hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    navMenu.classList.toggle("active");
+function setMenuOpen(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('is-open', open);
+}
+
+menuButton.addEventListener('click', () => {
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
 });
 
-// Scroll Active Link Highlight
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-link");
-
-window.addEventListener("scroll", () => {
-    let current = "";
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 50;
-        if (pageYOffset >= sectionTop) {
-            current = section.getAttribute("id");
-        }
-    });
-    navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === `#${current}`) {
-            link.classList.add("active");
-        }
-    });
-});
-
-// Smooth Scroll
-navLinks.forEach(link => {
-    link.addEventListener("click", e => {
-        e.preventDefault();
-        const target = document.querySelector(link.getAttribute("href"));
-        target.scrollIntoView({ behavior: "smooth" });
-        hamburger.classList.remove("active");
-        navMenu.classList.remove("active");
-    });
-});
-
-// Unified Form Submission
-const form = document.getElementById("unified-form");
-
-form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(form);
-
-    // Remove file field for free Formspree
-    if (formData.has("resume")) formData.delete("resume");
-
-    try {
-        const response = await fetch(form.action, {
-            method: "POST",
-            body: formData,
-            headers: {
-                'Accept': 'application/json'
-            }
-        });
-
-        if (response.ok) {
-            alert("Thank you! Your message has been sent.");
-            form.reset();
-        } else {
-            const data = await response.json();
-            let errorMessage = "Oops! Something went wrong.";
-            if (data.errors) {
-                errorMessage = data.errors.map(err => err.message).join("\n");
-            }
-            alert(errorMessage);
-        }
-    } catch (error) {
-        alert("Network error. Please try again later.");
-        console.error(error);
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
     }
 });
 
-// Scroll Indicator Animation
-const scrollIndicator = document.querySelector(".scroll-indicator span");
-window.addEventListener("scroll", () => {
-    const scrollTop = window.pageYOffset;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-    scrollIndicator.style.width = '0';
-    // Removed width animation - cleaner approach
-});
+const form = document.querySelector('#contact-form');
+
+if (form) {
+    const status = document.querySelector('#form-status');
+    const submit = form.querySelector('button[type="submit"]');
+    const interest = form.elements.namedItem('role');
+
+    function applyInterest() {
+        if (new URLSearchParams(location.search).get('interest') === 'pilot') {
+            interest.value = 'Pilot partnership';
+        }
+    }
+
+    applyInterest();
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submit.disabled) return;
+
+        submit.disabled = true;
+        status.textContent = 'Sending your inquiry…';
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' },
+            });
+
+            if (!response.ok) {
+                const result = await response.json().catch(() => ({}));
+                status.textContent = result.errors?.map(({ message }) => message).join(' ')
+                    || 'Your inquiry could not be sent. Please try again.';
+                return;
+            }
+
+            form.reset();
+            applyInterest();
+            status.textContent = 'Your inquiry was sent.';
+        } catch {
+            status.textContent = 'Could not connect. Please try again.';
+        } finally {
+            submit.disabled = false;
+        }
+    });
+}
