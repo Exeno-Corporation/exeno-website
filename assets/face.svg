@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" stroke="#505960" stroke-width="1.3" fill="none">
+  <defs><g id="bolt"><circle r="10"/><path d="M-5 0l2-4h6l2 4-2 4h-6z"/></g></defs>
+  <circle cx="240" cy="208" r="188"/><circle cx="240" cy="208" r="184"/>
+  <use href="#bolt" x="125" y="94"/><use href="#bolt" x="355" y="94"/><use href="#bolt" x="125" y="322"/><use href="#bolt" x="355" y="322"/>
+  <rect x="142" y="112" width="196" height="112" rx="9"/><rect x="148" y="118" width="184" height="100" rx="6"/>
+  <rect x="108" y="247" width="72" height="44" rx="6"/><rect x="196" y="247" width="88" height="44" rx="6" stroke="#ba372e"/><rect x="300" y="247" width="72" height="44" rx="6"/>
+  <circle cx="240" cy="336" r="7"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#24282b" stroke="none" font-size="13">
+    <text x="240" y="87" font-size="24">EXENO</text><text x="144" y="274">CAL</text><text x="240" y="274">DETECT</text><text x="336" y="274">MENU</text>
+    <text x="240" y="438" font-family="monospace" font-size="17">Ø 76 mm</text>
+  </g>
+  <path stroke="#ba372e" d="M52 224v220m376-220v220M52 432h140m96 0h140M62 428l-10 4 10 4m356-8 10 4-10 4"/>
+</svg>

@@ -6,6 +6,7 @@ menuButton.hidden = false;
 function setMenuOpen(open) {
     menuButton.setAttribute('aria-expanded', String(open));
     navigation.classList.toggle('is-open', open);
+    menuButton.textContent = open ? 'Close' : 'Menu';
 }
 
 menuButton.addEventListener('click', () => {
@@ -63,5 +64,42 @@ if (form) {
         } finally {
             submit.disabled = false;
         }
+    });
+}
+
+document.addEventListener('click', (event) => {
+    if (!menuButton.contains(event.target)) setMenuOpen(false);
+});
+
+document.querySelectorAll('.gallery').forEach((gallery) => {
+    const views = gallery.querySelectorAll('[data-caption]');
+    const caption = gallery.querySelector('figcaption span');
+    let current = 0;
+
+    gallery.querySelectorAll('button').forEach((button, index) => {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            views[current].hidden = true;
+            current = (current + (index ? 1 : -1) + views.length) % views.length;
+            views[current].hidden = false;
+            caption.querySelector('b').textContent = String(current + 1).padStart(2, '0');
+            caption.lastChild.textContent = ' ' + views[current].dataset.caption;
+        });
+    });
+});
+
+const drawing = document.querySelector('.drawing');
+
+if (drawing) {
+    const buttons = drawing.querySelectorAll('button');
+    const views = drawing.querySelectorAll('img, svg');
+    buttons.forEach((button, index) => {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            buttons.forEach((item, i) => {
+                item.setAttribute('aria-pressed', String(i === index));
+                views[i].toggleAttribute('hidden', i !== index);
+            });
+        });
     });
 }

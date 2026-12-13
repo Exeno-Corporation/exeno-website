@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" fill="none" stroke="#505960" stroke-width="1.4">
+  <defs>
+    <g id="hole"><circle r="3" fill="#505960"/><circle cx="14" r="3" fill="#505960"/><circle cx="28" r="3" fill="#505960"/></g>
+    <g id="row"><use href="#hole"/><use href="#hole" x="42"/></g>
+  </defs>
+  <rect x="64" y="32" width="400" height="158" rx="10"/>
+  <path d="M65 39H463M64 57H464M64 62H464M64 170H464M64 176H464M66 186H462M203 32v-4h42v4m9 0v-4h48v4m9 0v-4h42v4"/>
+  <rect x="241" y="110" width="46" height="16" rx="8"/>
+  <rect x="244" y="112" width="40" height="12" rx="6"/>
+  <path d="M251 118h26" stroke-width="3"/>
+  <g transform="translate(363 96)"><use href="#row"/><use href="#row" y="14"/><use href="#row" y="28"/><use href="#row" y="42"/></g>
+  <path stroke="#ba372e" d="M475 32h36m-36 158h36m-10 0V32m-4 10 4-10 4 10m-8 138 4 10 4-10"/>
+  <text x="513" y="117" font-family="monospace" font-size="17" stroke="none" fill="#24282b">30 mm</text>
+</svg>
